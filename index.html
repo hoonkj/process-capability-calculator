@@ -1,0 +1,160 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>공정능력지수 Cp·Cpk 계산기 | Quality Engineering Tools</title><meta name="description" content="규격 한계와 공정 변동을 비교하고 Cp·Cpk 및 Pp·Ppk를 분석합니다."><link rel="canonical" href="https://hoonkj.github.io/process-capability-calculator/"><link rel="alternate" hreflang="ko" href="https://hoonkj.github.io/process-capability-calculator/"><link rel="alternate" hreflang="en" href="https://hoonkj.github.io/process-capability-calculator/en.html"><style>*{box-sizing:border-box} :root{--ink:#153042;--muted:#5d7180;--teal:#086b69;--line:#dce6e9;--surface:#fff;--bg:#f2f6f7;--navy:#123347}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Malgun Gothic",sans-serif;} header{background:var(--navy);color:white;padding:28px 22px 36px} .header-inner,main{max-width:1180px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.top small{font-size:12px;letter-spacing:1.8px;color:#a9dbd7;font-weight:750}.lang{display:inline-block;color:white;text-decoration:none;border:1px solid #75a5b3;border-radius:7px;padding:7px 13px;font-size:13px}h1{font-size:clamp(26px,4.2vw,40px);line-height:1.2;margin:12px 0 8px;letter-spacing:-.65px}header p{margin:0;color:#d4e5ea}main{padding:22px 18px 30px}.layout{display:grid;grid-template-columns:minmax(0, .92fr) minmax(0,1.18fr);gap:18px;align-items:start}.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 3px 20px #15304208;margin-bottom:16px}h2{font-size:20px;line-height:1.3;margin:0 0 16px}h3{font-size:14px;margin:17px 0 9px;color:var(--teal)}label{display:block;font-weight:650;font-size:13px;margin:0 0 5px}.field{min-width:0}input,select,textarea,button{font:inherit}input,select,textarea{width:100%;border:1px solid #b7c9d0;border-radius:8px;padding:10px;background:#fff;color:var(--ink)}textarea{font-family:ui-monospace,monospace;resize:vertical;min-height:120px;font-size:13px}input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #80c5c0;outline-offset:2px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid2 .full{grid-column:1/-1}.hint{font-size:12px;color:var(--muted);margin:7px 0 12px}.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0 16px}.modes button{border:1px solid var(--line);background:#f0f5f5;color:var(--ink);padding:9px 5px;border-radius:8px;font-size:12px;font-weight:650;min-height:44px}.modes button.active{background:var(--teal);color:white;border-color:var(--teal)}button{cursor:pointer;border:1px solid #b7c9d0;background:white;color:var(--ink);border-radius:8px;padding:10px 14px;font-weight:650}button.primary{background:var(--teal);color:white;border-color:var(--teal);flex:1}button:hover{filter:brightness(.97)}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.metric{background:#f0f6f5;border:1px solid #e0edeb;border-radius:10px;padding:12px;min-width:0}.metric label{color:#45646c;font-size:13px}.metric strong{color:var(--teal);font-size:clamp(26px,4vw,36px);font-weight:760;line-height:1.14;display:block;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.metric small{color:var(--muted);font-size:12px;display:block;margin-top:4px}.metric small.good{color:#146c50}.metric small.warn{color:#9e5720}.subhead{margin:14px 0 7px;color:var(--muted);font-size:12px}.rowstats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px}.stat{padding:9px 10px;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted);overflow-wrap:anywhere}.stat strong{display:block;color:var(--ink);font-size:16px;font-variant-numeric:tabular-nums}.notice{background:#fff5e7;color:#775021;padding:10px 12px;border-radius:8px;font-size:13px;margin:10px 0}.error{background:#fcebe7;color:#8f2c20;padding:10px 12px;border-radius:8px;margin-top:10px}canvas{display:block;width:100%;height:190px;margin:8px 0;max-width:100%}#histCanvas{height:160px}a{color:var(--teal)}.notes li{margin:7px 0;color:#405867;font-size:14px}.notes ul{padding-left:21px;margin:0 0 13px}.footer{text-align:center;color:var(--muted);font-size:12px;padding:8px 20px 16px}.sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0)}[hidden]{display:none!important}#status{color:var(--teal);font-size:12px;margin:8px 0;min-height:16px}@media(max-width:820px){.layout{grid-template-columns:1fr}header{padding:22px 18px 26px}main{padding:16px 12px}.panel{padding:16px}}@media(max-width:380px){.modes button{font-size:11px}.grid2{grid-template-columns:1fr}}@media print{header{background:white;color:#123347;padding:12px 0}header p,.top small{color:#123347}.lang,.actions,.footer,#input-panel,#status,#sl-ga4-settings-wrap,#sl-ga4-panel{display:none!important}.layout{display:block}body{background:white}main{padding:0}.panel{box-shadow:none;break-inside:avoid}}</style><style id="sl-ga4-css">
+#sl-ga4-panel {position:fixed;z-index:2147483000;bottom:16px;right:16px;width:min(420px,calc(100vw - 32px));box-sizing:border-box;padding:18px;background:#fff;color:#203646;border:1px solid #c6d4db;border-radius:12px;box-shadow:0 4px 24px #14394e26;font:14px/1.55 system-ui,sans-serif;text-align:left}
+#sl-ga4-panel[hidden]{display:none!important}
+#sl-ga4-panel p{margin:8px 0 12px;color:#405763;font:inherit}
+#sl-ga4-panel strong{font-size:16px}
+#sl-ga4-panel a{color:#17676b;text-decoration:underline}
+#sl-ga4-panel button,#sl-ga4-settings{cursor:pointer;font:inherit;border:1px solid #b9cbd0;border-radius:8px;background:#fff;color:#14394e;padding:9px 14px;min-height:38px;width:auto;max-width:100%;margin:0;box-sizing:border-box}
+#sl-ga4-panel button#sl-ga4-yes{background:#146b70;color:white;border-color:#146b70}
+#sl-ga4-buttons{display:flex;gap:8px;flex-wrap:wrap}
+#sl-ga4-settings-wrap{text-align:center;padding:10px 16px 24px}
+#sl-ga4-settings{font-size:12px}
+@media print{#sl-ga4-panel,#sl-ga4-settings-wrap{display:none!important}}
+</style></head>
+<body><header><div class="header-inner"><div class="top"><small data-t="brand">QUALITY ENGINEERING TOOLS</small><a class="lang" href="./en.html" data-t="language">English</a></div><h1 data-t="title">공정능력지수 Cp·Cpk 계산기</h1><p data-t="desc">규격 한계와 공정 변동을 비교하고 Cp·Cpk 및 Pp·Ppk를 분석합니다.</p></div></header>
+<main><div class="layout"><section class="panel" id="input-panel"><h2 data-t="input">공정 데이터</h2><label data-t="method">입력 방식</label><div class="modes" role="group" aria-label="Input mode"><button type="button" data-mode="summary" data-t="summary" class="active" aria-pressed="true">요약 통계</button><button type="button" data-mode="subgroup" data-t="subgroup" aria-pressed="false">부분군 측정값</button><button type="button" data-mode="individual" data-t="individual" aria-pressed="false">개별 측정값</button></div>
+<form id="form" novalidate><h3 data-t="spec">규격 한계 및 참고 기준</h3><div class="grid2"><div class="field"><label for="lsl" data-t="lsl">하한 규격 (LSL)</label><input type="number" step="any" id="lsl" value="9.9"></div><div class="field"><label for="usl" data-t="usl">상한 규격 (USL)</label><input type="number" step="any" id="usl" value="10.1"></div></div><p class="hint" data-t="limitsNote">단측 규격은 해당하지 않는 한계를 비워 두세요. 최소 한 가지 한계가 필요합니다.</p><div class="grid2"><div><label for="ref" data-t="benchmark">Cpk / Ppk 참고 기준</label><input type="number" step="any" min="0" id="ref" value="1.33"></div><div><label for="unit" data-t="unit">측정 단위 (선택)</label><input id="unit" maxlength="16" value="mm" placeholder="mm"></div></div><p class="hint" data-t="benchmarkNote">참고 기준은 공정 승인 기준이 아닙니다. 고객·규격 요구사항을 따르세요.</p>
+<div id="statsInput"><div class="grid2"><div class="full"><label for="mean" data-t="mean">공정 평균</label><input id="mean" type="number" step="any" value="10.02"></div><div><label for="within" data-t="within">군내 표준편차 (σwithin)</label><input id="within" type="number" step="any" min="0" value="0.02"></div><div><label for="overall" data-t="overall">전체 표준편차 (s, 선택)</label><input id="overall" type="number" step="any" min="0" value="0.025"></div></div><p class="hint" data-t="statsNote">군내 표준편차를 입력하면 Cp·Cpk, 전체 표준편차를 입력하면 Pp·Ppk를 계산합니다. 하나 이상 입력하세요.</p></div>
+<div id="dataInput" hidden><label for="raw" data-t="raw">측정 데이터</label><textarea id="raw" rows="7" spellcheck="false"></textarea><p class="hint" id="rawNote"></p></div>
+<div class="actions"><button class="primary" type="submit" data-t="calculate">분석하기</button><button type="button" id="reset" data-t="example">예시값 복원</button></div><p class="error" role="alert" id="error" hidden></p></form></section>
+<section class="panel" id="result-panel"><h2 data-t="results">공정능력 분석 결과</h2><div id="results" aria-live="polite"><p class="subhead" data-t="withinGroup">군내 변동 기준</p><div class="cards"><div class="metric"><label>Cp</label><strong id="cp">—</strong></div><div class="metric"><label>Cpk</label><strong id="cpk">—</strong><small id="cpkState"></small></div></div><p class="subhead" data-t="overallGroup">전체 변동 기준</p><div class="cards"><div class="metric"><label>Pp</label><strong id="pp">—</strong></div><div class="metric"><label>Ppk</label><strong id="ppk">—</strong><small id="ppkState"></small></div></div>
+<h3 data-t="stats">계산 통계</h3><div class="rowstats" id="stats"></div><div class="notice" id="notice" hidden></div><h3 data-t="chart">규격과 공정 산포</h3><canvas id="spread" role="img" aria-label="Process spread and specification limits"></canvas><p class="hint" data-t="chartNote">평균 ±3 표준편차 범위를 표시합니다. 규격 한계는 관리 한계가 아니며, 이 그림은 정규분포 적합성 검정이 아닙니다.</p><div id="histPanel" hidden><h3 data-t="hist">측정값 분포</h3><canvas id="histCanvas" role="img" aria-label="Measurement distribution"></canvas><p class="hint" data-t="histNote">입력한 측정값의 빈도 분포입니다.</p></div>
+<div class="actions"><button type="button" id="copy" data-t="copy">결과 복사</button><button type="button" id="csv" data-t="csv">결과 CSV 저장</button><button type="button" id="print" data-t="print">인쇄/PDF 저장</button><button type="button" id="share" data-t="share">주소 복사</button></div><p id="status" role="status"></p></div></section></div>
+<section class="panel notes"><h2 data-t="interpret">해석 및 계산 기준</h2><ul id="rules"></ul><a href="https://www.itl.nist.gov/div898/handbook/pmc/section1/pmc16.htm" target="_blank" rel="noopener noreferrer" data-t="ref">공식 참고: NIST Engineering Statistics Handbook</a></section></main><footer class="footer"><span data-t="notes">참고용 추정치 · 무료 · 회원가입 불필요</span><p data-t="privacy">입력한 측정값과 계산 결과는 브라우저에서 처리됩니다. 통계 수집에 동의한 경우에도 계산값은 전송하지 않습니다.</p></footer>
+<script>const T={"title": "공정능력지수 Cp·Cpk 계산기", "brand": "QUALITY ENGINEERING TOOLS", "language": "English", "desc": "규격 한계와 공정 변동을 비교하고 Cp·Cpk 및 Pp·Ppk를 분석합니다.", "input": "공정 데이터", "method": "입력 방식", "summary": "요약 통계", "subgroup": "부분군 측정값", "individual": "개별 측정값", "spec": "규격 한계 및 참고 기준", "lsl": "하한 규격 (LSL)", "usl": "상한 규격 (USL)", "limitsNote": "단측 규격은 해당하지 않는 한계를 비워 두세요. 최소 한 가지 한계가 필요합니다.", "benchmark": "Cpk / Ppk 참고 기준", "benchmarkNote": "참고 기준은 공정 승인 기준이 아닙니다. 고객·규격 요구사항을 따르세요.", "mean": "공정 평균", "within": "군내 표준편차 (σwithin)", "overall": "전체 표준편차 (s, 선택)", "statsNote": "군내 표준편차를 입력하면 Cp·Cpk, 전체 표준편차를 입력하면 Pp·Ppk를 계산합니다. 하나 이상 입력하세요.", "raw": "측정 데이터", "subNote": "한 줄에 측정값 2개 이상을 쉼표·공백·탭으로 구분하여 입력하세요. 최소 2개 부분군이 필요합니다.", "indNote": "측정값을 쉼표·공백·탭 또는 줄바꿈으로 구분하세요. 전체 표본 표준편차 기준 Pp·Ppk만 계산합니다.", "calculate": "분석하기", "example": "예시값 복원", "results": "공정능력 분석 결과", "withinGroup": "군내 변동 기준", "overallGroup": "전체 변동 기준", "na": "—", "stats": "계산 통계", "n": "측정값 수", "groups": "부분군 수", "avg": "평균", "sdW": "군내 표준편차", "sdO": "전체 표준편차", "obs": "관측 규격 이탈", "chart": "규격과 공정 산포", "chartNote": "평균 ±3 표준편차 범위를 표시합니다. 규격 한계는 관리 한계가 아니며, 이 그림은 정규분포 적합성 검정이 아닙니다.", "meanMark": "평균", "intW": "군내 ±3σ", "intO": "전체 ±3s", "lower": "규격 하한", "upper": "규격 상한", "hist": "측정값 분포", "histNote": "입력한 측정값의 빈도 분포입니다.", "interpret": "해석 및 계산 기준", "rules": ["Cp = (USL − LSL) / (6 × 군내 표준편차)", "Cpk = min[(USL − 평균)/(3 × 군내 표준편차), (평균 − LSL)/(3 × 군내 표준편차)]", "Pp·Ppk는 전체 표본 표준편차(s)를 사용합니다. 단측 규격에서는 해당 방향의 Cpk·Ppk만 계산합니다.", "부분군 모드는 합동 군내 표준편차 sqrt(Σ(nᵢ−1)sᵢ² / Σ(nᵢ−1))를 사용합니다. 일부 상용 소프트웨어의 보정 계수 적용 결과와 차이가 날 수 있습니다.", "안정된 공정과 적절한 분포 가정, 대표성 있는 표본 및 신뢰할 수 있는 측정 시스템이 전제입니다. 공정 안정성은 관리도로 별도 확인하세요.", "참고 기준 1.33은 예시이며 산업·고객별 합격 기준을 대신하지 않습니다. 이 도구는 인증 또는 공정 승인 판정을 제공하지 않습니다."], "share": "주소 복사", "copy": "결과 복사", "csv": "결과 CSV 저장", "print": "인쇄/PDF 저장", "ref": "공식 참고: NIST Engineering Statistics Handbook", "privacy": "입력한 측정값과 계산 결과는 브라우저에서 처리됩니다. 통계 수집에 동의한 경우에도 계산값은 전송하지 않습니다.", "badLimits": "규격 한계를 적어도 하나 입력하고, 양측 규격인 경우 USL이 LSL보다 커야 합니다.", "badMean": "유효한 평균을 입력하세요.", "badSD": "표준편차는 하나 이상 입력하고, 입력한 값은 0보다 커야 합니다.", "badData": "유효한 측정값을 입력하세요. 숫자만 사용할 수 있고 최대 50,000개까지 가능합니다.", "badGroup": "2개 이상의 부분군에 각각 2개 이상의 숫자를 입력하세요.", "badN": "측정값이 2개 이상 필요합니다.", "invalidCalc": "값의 범위가 너무 크거나 변동이 0이어서 계산할 수 없습니다.", "small": "표본 수가 50개 미만입니다. 추정치의 불확실성이 클 수 있으므로 충분한 표본으로 재확인하세요.", "single": "단측 규격에서는 Cp·Pp를 제공하지 않습니다.", "zero": "표준편차가 0인 지수는 계산하지 않습니다.", "outside": "평균이 규격 한계 밖에 있습니다.", "below": "참고 기준 미만", "above": "참고 기준 이상", "unavailable": "계산할 수 없음", "copied": "복사했습니다.", "copyFail": "복사할 수 없습니다. CSV 저장을 이용하세요.", "chartUnavailable": "계산 가능한 산포가 없습니다.", "unit": "측정 단위 (선택)", "unitHint": "예: mm", "notes": "참고용 추정치 · 무료 · 회원가입 불필요"};'use strict';
+const $=id=>document.getElementById(id);
+document.querySelectorAll('[data-t]').forEach(el=>el.textContent=T[el.dataset.t]);
+for(const item of T.rules){let li=document.createElement('li');li.textContent=item;$('rules').append(li)}
+let mode='summary',last=null;
+const exampleGroups='9.97, 9.99, 10.01, 10.00, 10.02\n10.01, 10.03, 10.02, 10.04, 10.02\n9.98, 10.00, 10.01, 9.99, 10.00\n10.02, 10.03, 10.01, 10.04, 10.02';
+const exampleIndividual='9.97, 9.99, 10.01, 10.00, 10.02, 10.01, 10.03, 10.02, 10.04, 10.02, 9.98, 10.00, 10.01, 9.99, 10.00, 10.02, 10.03, 10.01, 10.04, 10.02';
+const number=id=>$(id).value.trim()===''?null:Number($(id).value);
+const valid=v=>v!==null&&Number.isFinite(v)&&Math.abs(v)<1e100;
+function stats(a){let n=0,mean=0,m2=0;for(const v of a){n++;let d=v-mean;mean+=d/n;m2+=d*(v-mean)}return {n,mean,m2,sd:n>1?Math.sqrt(Math.max(0,m2)/(n-1)):null}}
+function parse(s){const a=s.trim().split(/[\s,;]+/).filter(Boolean);if(a.length>50000||a.some(v=>!/^[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?$/.test(v)))throw Error(T.badData);const out=a.map(Number);if(out.some(v=>!valid(v)))throw Error(T.badData);return out}
+function indices(l,u,m,s){if(!valid(s)||s<=0)return {p:null,pk:null};let p=l!==null&&u!==null?(u-l)/(6*s):null;let sides=[];if(u!==null)sides.push((u-m)/(3*s));if(l!==null)sides.push((m-l)/(3*s));let pk=Math.min(...sides);return {p:p!==null&&Number.isFinite(p)?p:null,pk:Number.isFinite(pk)?pk:null}}
+function solve(){
+ let l=number('lsl'),u=number('usl'),ref=number('ref'),unit=$('unit').value.trim();
+ if((l===null&&u===null)||(l!==null&&!valid(l))||(u!==null&&!valid(u))||(l!==null&&u!==null&&u<=l))throw Error(T.badLimits);
+ if(!valid(ref)||ref<0)ref=1.33;
+ let m,w=null,o=null,n=null,k=null,a=[],out=null,warnings=[];
+ if(mode==='summary'){
+  m=number('mean');w=number('within');o=number('overall');
+  if(!valid(m))throw Error(T.badMean);
+  if((w===null&&o===null)||(w!==null&&(!valid(w)||w<=0))||(o!==null&&(!valid(o)||o<=0)))throw Error(T.badSD);
+ }else{
+  if(mode==='subgroup'){
+   let groups=$('raw').value.trim().split(/\r?\n/).filter(x=>x.trim()).map(parse);
+   if(groups.length<2||groups.some(g=>g.length<2))throw Error(T.badGroup);
+   n=groups.reduce((s,g)=>s+g.length,0);
+   if(n>50000)throw Error(T.badData);
+   k=groups.length;let pooled=0;for(const g of groups){const v=stats(g);pooled+=v.m2;for(const x of g)a.push(x)}
+   w=Math.sqrt(Math.max(0,pooled)/(n-k));
+  }else a=parse($('raw').value);
+  if(a.length<2)throw Error(T.badN);
+  const s=stats(a);n=s.n;m=s.mean;o=s.sd;
+  out=a.filter(x=>(l!==null&&x<l)||(u!==null&&x>u)).length;
+  if(n<50)warnings.push(T.small);
+ }
+ if(!valid(m)||[w,o].some(v=>v!==null&&!valid(v)))throw Error(T.invalidCalc);
+ if(w===0||o===0)warnings.push(T.zero);
+ if(l===null||u===null)warnings.push(T.single);
+ if((l!==null&&m<l)||(u!==null&&m>u))warnings.push(T.outside);
+ const {p:cp,pk:cpk}=indices(l,u,m,w),{p:pp,pk:ppk}=indices(l,u,m,o);
+ return {l,u,m,w,o,n,k,a,out,ref,unit,cp,cpk,pp,ppk,warnings};
+}
+const pretty=v=>v===null||!Number.isFinite(v)?T.na:(v!==0&&(Math.abs(v)<0.000001||Math.abs(v)>=10000000)?v.toExponential(4):Number(v.toPrecision(8)).toLocaleString(undefined,{maximumFractionDigits:8}));
+const idx=v=>v===null?T.na:v.toFixed(3);
+function render(r){
+ for(const k of ['cp','cpk','pp','ppk'])$(k).textContent=idx(r[k]);
+ for(const k of ['cpk','ppk']){const el=$(k+'State'),v=r[k];el.textContent=v===null?T.unavailable:(v>=r.ref?T.above:T.below)+' ('+r.ref+')';el.className=v===null?'':v>=r.ref?'good':'warn'}
+ $('stats').replaceChildren();let fields=[[T.avg,pretty(r.m)],[T.sdW,pretty(r.w)],[T.sdO,pretty(r.o)],[T.n,r.n===null?T.na:String(r.n)]];
+ if(r.k!==null)fields.push([T.groups,String(r.k)]);if(r.out!==null)fields.push([T.obs,r.out+' / '+r.n+' ('+(100*r.out/r.n).toFixed(1)+'%)']);
+ fields.forEach(([k,v])=>{const el=document.createElement('div');el.className='stat';el.textContent=k;const b=document.createElement('strong');b.textContent=v;el.append(b);$('stats').append(el)});
+ $('notice').textContent=r.warnings.join(' ');$('notice').hidden=!r.warnings.length;
+ $('histPanel').hidden=!r.a.length;draw();
+}
+function canvas(id){const el=$(id),w=Math.max(220,Math.floor(el.clientWidth)),h=Math.max(150,Math.floor(el.clientHeight));const dpr=Math.min(window.devicePixelRatio||1,2);el.width=w*dpr;el.height=h*dpr;let ctx=el.getContext('2d');ctx.scale(dpr,dpr);ctx.font='12px system-ui,sans-serif';ctx.fillStyle='#405867';return {ctx,w,h}}
+function draw(){if(!last||$('results').hidden)return;let r=last,{ctx,w,h}=canvas('spread');const spans=[[r.w,T.intW,'#137f78'],[r.o,T.intO,'#597da2']].filter(v=>v[0]!==null&&v[0]>0);
+ let vals=[r.m,...[r.l,r.u].filter(v=>v!==null)];for(let [s] of spans)vals.push(r.m-3*s,r.m+3*s);
+ let lo=Math.min(...vals),hi=Math.max(...vals),range=hi-lo;if(!Number.isFinite(range)||range<=0){ctx.fillText(T.chartUnavailable,10,35);return}
+ let pad=range*.13;lo-=pad;hi+=pad;const x=v=>25+(v-lo)/(hi-lo)*(w-50);
+ const guides=[[r.l,'LSL','#b65e3a'],[r.u,'USL','#b65e3a'],[r.m,T.meanMark,'#234f65']];
+ for(const [v,label,color] of guides){if(v===null)continue;let px=x(v);ctx.strokeStyle=color;ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(px,46);ctx.lineTo(px,h-22);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle=color;ctx.textAlign='center';ctx.fillText(label,Math.min(w-34,Math.max(34,px)),label===T.meanMark?32:15)}
+ for(let i=0;i<spans.length;i++){let [s,label,color]=spans[i],y=79+i*49;ctx.strokeStyle=color;ctx.lineWidth=6;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x(r.m-3*s),y);ctx.lineTo(x(r.m+3*s),y);ctx.stroke();ctx.lineWidth=1;ctx.fillStyle=color;ctx.textAlign='center';ctx.fillText(label,Math.max(62,Math.min(w-62,x(r.m))),y-11)}
+ ctx.textAlign='left';ctx.fillStyle='#405867';ctx.fillText(pretty(lo),4,h-5);ctx.textAlign='right';ctx.fillText(pretty(hi),w-4,h-5);
+ if(r.a.length){let c=canvas('histCanvas'),g=c.ctx,vals=r.a,mi=Infinity,ma=-Infinity;for(let v of vals){mi=Math.min(mi,v);ma=Math.max(ma,v)}let width=ma-mi,N=Math.max(4,Math.min(20,Math.ceil(Math.sqrt(vals.length)))), bins=Array(N).fill(0);for(let v of vals)bins[width===0?0:Math.min(N-1,Math.floor((v-mi)/width*N))]++;let max=Math.max(...bins),bw=(c.w-36)/N;for(let i=0;i<N;i++){let bh=bins[i]/max*(c.h-37);g.fillStyle='#398c87';g.fillRect(18+i*bw,c.h-22-bh,Math.max(1,bw-2),bh)}g.fillStyle='#405867';g.textAlign='left';g.fillText(pretty(mi),4,c.h-4);g.textAlign='right';g.fillText(pretty(ma),c.w-4,c.h-4)}
+}
+function calc(){try{last=solve();$('error').hidden=true;$('results').hidden=false;render(last)}catch(e){last=null;$('error').textContent=e.message||T.invalidCalc;$('error').hidden=false;$('results').hidden=true}}
+function setMode(v){mode=v;document.querySelectorAll('[data-mode]').forEach(b=>{b.classList.toggle('active',b.dataset.mode===v);b.setAttribute('aria-pressed',String(b.dataset.mode===v))});$('statsInput').hidden=v!=='summary';$('dataInput').hidden=v==='summary';if(v!=='summary'){$('raw').value=v==='subgroup'?exampleGroups:exampleIndividual;$('rawNote').textContent=v==='subgroup'?T.subNote:T.indNote}calc()}
+function report(){if(!last)return [];const r=last;return [[T.method,T[mode]],[T.lsl,pretty(r.l)],[T.usl,pretty(r.u)],[T.unit,r.unit],[T.avg,pretty(r.m)],[T.sdW,pretty(r.w)],[T.sdO,pretty(r.o)],['Cp',idx(r.cp)],['Cpk',idx(r.cpk)],['Pp',idx(r.pp)],['Ppk',idx(r.ppk)],[T.benchmark,r.ref],[T.n,pretty(r.n)],[T.groups,pretty(r.k)],[T.obs,r.out===null?T.na:r.out+' / '+r.n]]}
+async function copy(text){try{await navigator.clipboard.writeText(text);$('status').textContent=T.copied}catch(e){$('status').textContent=T.copyFail}}
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
+$('form').onsubmit=e=>{e.preventDefault();calc()};
+$('reset').onclick=()=>{Object.entries({lsl:9.9,usl:10.1,ref:1.33,unit:'mm',mean:10.02,within:.02,overall:.025}).forEach(([k,v])=>$(k).value=v);setMode(mode)};
+$('copy').onclick=()=>last&&copy(report().map(x=>x.join(': ')).join('\n'));
+$('csv').onclick=()=>{if(!last)return;const safe=v=>{let s=String(v);if(/^[=+@\-]/.test(s)&&!/^[-+]?\d+(?:[.,]\d+)*(?:e[-+]?\d+)?$/i.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'};let text='\ufeff'+report().map(row=>row.map(safe).join(',')).join('\r\n');let url=URL.createObjectURL(new Blob([text],{type:'text/csv;charset=utf-8'}));let a=document.createElement('a');a.href=url;a.download='process-capability-results.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+$('print').onclick=()=>window.print();$('share').onclick=()=>copy(document.querySelector('link[rel=canonical]').href);
+window.addEventListener('resize',draw);calc();
+</script><div id="sl-ga4-settings-wrap"><button id="sl-ga4-settings" type="button">방문 통계 설정 변경</button></div>
+<div id="sl-ga4-panel" role="region" aria-labelledby="sl-ga4-title" hidden>
+<strong id="sl-ga4-title">방문 통계 수집 안내</strong>
+<p>사이트 개선을 위해 Google Analytics 방문 통계를 사용할 수 있습니다. 동의는 선택이며, 계산기에 입력한 값이나 계산 결과는 보내지 않습니다. 쿠키 및 기기·브라우저 정보 등은 Google에서 처리될 수 있습니다. 동의 후에도 언제든 설정에서 거부할 수 있습니다. <a href="https://policies.google.com/technologies/partner-sites?hl=ko" target="_blank" rel="noopener noreferrer">Google의 데이터 사용 안내</a></p>
+<div id="sl-ga4-buttons"><button id="sl-ga4-yes" type="button">통계 수집 동의</button><button id="sl-ga4-no" type="button">동의하지 않음</button></div>
+</div>
+<script id="sl-ga4-script">
+(function(){
+'use strict';
+const id='G-GMFG57W4MH', key='smart-life-tools-analytics-v1';
+const page="https://hoonkj.github.io/process-capability-calculator/", title="공정능력지수 Cp·Cpk 계산기 | Quality Engineering Tools";
+const panel=document.getElementById('sl-ga4-panel');
+let started=false;
+function read(){try{return localStorage.getItem(key)}catch(e){return null}}
+function save(choice){try{localStorage.setItem(key,choice)}catch(e){}}
+function sanitizedPage(){
+ const url=new URL(page), query=new URLSearchParams(location.search);
+ const allowed={utm_source:['threads','naver','instagram','google','producthunt','reddit','hackernews','chatgpt'],utm_medium:['social','blog','organic','referral'],utm_campaign:['portal','launch']};
+ for(const name of Object.keys(allowed)){
+  const value=query.get(name);
+  if(allowed[name].includes(value))url.searchParams.set(name,value);
+ }
+ return url.href;
+}
+function sanitizedReferrer(){
+ try{const ref=new URL(document.referrer);return ['https:','http:'].includes(ref.protocol)?ref.origin+'/':''}catch(e){return ''}
+}
+function start(){
+ if(started)return;
+ started=true;
+ window['ga-disable-'+id]=false;
+ window.dataLayer=window.dataLayer||[];
+ function gtag(){window.dataLayer.push(arguments)}
+ gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+ gtag('js',new Date());
+ gtag('config',id,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,page_location:sanitizedPage(),page_referrer:sanitizedReferrer(),page_title:title});
+ gtag('event','page_view',{page_location:sanitizedPage(),page_referrer:sanitizedReferrer(),page_title:title,send_to:id});
+ const tag=document.createElement('script');tag.async=true;tag.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.appendChild(tag);
+}
+function setChoice(choice){
+ save(choice);
+ panel.hidden=true;
+ if(choice==='yes'){start();return}
+ window['ga-disable-'+id]=true;
+ if(started)location.reload();
+}
+const choice=read();
+window['ga-disable-'+id]=choice!=='yes';
+if(choice==='yes')start();
+else if(choice!=='no')panel.hidden=false;
+document.getElementById('sl-ga4-yes').addEventListener('click',()=>setChoice('yes'));
+document.getElementById('sl-ga4-no').addEventListener('click',()=>setChoice('no'));
+document.getElementById('sl-ga4-settings').addEventListener('click',()=>{panel.hidden=false;document.getElementById('sl-ga4-yes').focus()});
+window.addEventListener('storage',e=>{
+ if(e.key!==key&&e.key!==null)return;
+ const choice=read();
+ if(choice==='yes'){panel.hidden=true;start()}
+ else{window['ga-disable-'+id]=true;if(started)location.reload();else panel.hidden=choice==='no'}
+});
+})();
+</script></body></html>
